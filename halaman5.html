@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Terakhir Smooth</title>
+
+<style>
+
+:root{
+    --bg: url("bg4.jpg");
+}
+
+/* BACKGROUND */
+.bg{
+    position:fixed;
+    inset:0;
+    background:var(--bg) no-repeat center center/cover;
+    z-index:-1;
+    transition:filter 1s;
+}
+
+.bg.blurred{
+    filter: blur(3px);
+}
+
+/* UI CENTER */
+.ui{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+}
+
+/* LEVEL */
+.level{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    font-weight:bold;
+    color:white;
+    text-shadow:0 0 10px black;
+    z-index:999;
+}
+
+/* QUESTION */
+.box{
+    background:hotpink;
+    padding:18px 25px;
+    border-radius:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    margin-bottom:40px;
+    text-align:center;
+    display:none;
+}
+
+/* BUTTON WRAPPER */
+.container{
+    display:none;
+    gap:40px;
+}
+
+/* YES (DIAM TOTAL) */
+.yes{
+    padding:15px 40px;
+    background:limegreen;
+    color:white;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* NO (HANYA INI YANG BERGERAK) */
+.no{
+    padding:15px 40px;
+    background:red;
+    color:white;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+    position:fixed;
+    transition:0.25s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="level" id="level">LEVEL TERAKHIR</div>
+
+<div class="ui">
+
+    <div class="box" id="box">
+        KI NEK JADI TUNANG KO DEK?
+    </div>
+
+    <div class="container" id="container">
+
+        <div class="yes" onclick="nextPage()">NEK SEK 💚</div>
+
+        <div class="no" id="noBtn">GAK! </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const bg = document.getElementById("bg");
+const level = document.getElementById("level");
+const box = document.getElementById("box");
+const container = document.getElementById("container");
+const noBtn = document.getElementById("noBtn");
+
+/* START LEVEL */
+window.onload = () => {
+
+    bg.classList.add("blurred");
+
+    setTimeout(() => {
+
+        level.remove();
+        bg.classList.remove("blurred");
+
+        box.style.display = "block";
+        container.style.display = "flex";
+
+        // posisi awal TIDAK
+        noBtn.style.left = "60%";
+        noBtn.style.top = "55%";
+
+    }, 3000);
+
+};
+
+/* =========================
+   SMOOTH ESCAPE SYSTEM
+========================= */
+document.addEventListener("mousemove",(e)=>{
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const dx = e.clientX - rect.left;
+    const dy = e.clientY - rect.top;
+
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if(dist < 120){
+
+        let x = Math.random() * (window.innerWidth - 120);
+        let y = Math.random() * (window.innerHeight - 120);
+
+        /* 🔥 smooth movement */
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+});
+
+/* NEXT */
+function nextPage(){
+    window.location.href = "halaman6.html";
+}
+
+</script>
+
+</body>
+
+</html>

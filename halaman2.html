@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        /* BACKGROUND BISA DIGANTI */
+        background: url("https://images.unsplash.com/photo-1520975958225-4d3c8b2d6c6a") no-repeat center center/cover;
+
+        font-family: Arial, sans-serif;
+    }
+
+    /* BOX LOADING */
+    .loading-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* OUTER BAR */
+    .bar-container {
+        width: 250px;
+        height: 20px;
+        background: #eee;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* INNER BAR */
+    .bar {
+        height: 100%;
+        width: 0%;
+        background: hotpink;
+        transition: width 0.2s;
+    }
+
+    /* PERSEN */
+    .percent {
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 5px black;
+    }
+
+    /* TEKS BAWAH */
+    .text {
+        margin-top: 20px;
+        font-size: 18px;
+        color: white;
+        text-shadow: 0 0 5px black;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="loading-box">
+    <div class="bar-container">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="percent" id="percent">0%</div>
+</div>
+
+<div class="text">TUNGGU SUAT WEKK.....</div>
+
+<script>
+let progress = 0;
+
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+
+function loading() {
+    if (progress <= 100) {
+        bar.style.width = progress + "%";
+        percent.innerText = progress + "%";
+
+        progress++;
+
+        setTimeout(loading, 50); // kecepatan loading
+    } else {
+        // setelah 100% pindah halaman
+        setTimeout(() => {
+            window.location.href = "halaman3.html";
+        }, 500);
+    }
+}
+
+loading();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ending Final Love</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background: url("bg5.jpg")
+    no-repeat center center/cover;
+    font-family:Arial;
+}
+
+/* =========================
+   SCENE
+========================= */
+.scene{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* BOX */
+.box{
+    width:200px;
+    height:150px;
+    background:#8b4513;
+    position:relative;
+    border-radius:10px;
+ 
+}
+
+/* LID OPEN */
+.box::before{
+    content:"";
+    position:absolute;
+    top:-40px;
+    left:0;
+    width:100%;
+    height:40px;
+    background:#a0522d;
+    transform-origin:bottom;
+    animation: lidOpen 1.5s ease forwards;
+}
+
+/* BEAR */
+.bear{
+    width:200px;
+    position: absolute;
+    left:100px;
+    height: 300px;
+    right: 200px;
+    bottom: 0;
+    transform:translate(-50%,-50%) scale(0);
+    animation: bearPop 2s ease forwards;
+}
+
+/* TEXT */
+.text{
+    margin-top:40px;
+    font-size:28px;
+    font-weight:bold;
+    color:white;
+    opacity:0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay:2s;
+    text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   ANIMASI BOX & BEAR
+========================= */
+@keyframes lidOpen{
+    to{ transform:rotate(-120deg) translateY(-20px); }
+}
+
+@keyframes bearPop{
+    0%{ transform:translate(-50%,-50%) scale(0); }
+    50%{ transform:translate(-50%,-60%) scale(1.2); }
+    100%{ transform:translate(-50%,-55%) scale(1); }
+}
+
+@keyframes fadeIn{
+    to{ opacity:1; }
+}
+
+/* =========================
+   CONFETTI (FIXED)
+========================= */
+.confetti{
+    position:fixed;
+    top:-10px;
+    width:8px;
+    height:8px;
+    z-index:9999;
+    opacity:1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:1;
+    }
+}
+
+/* =========================
+   LOVE (NAIK DARI BAWAH)
+========================= */
+.heart{
+    position:fixed;
+    bottom:-10vh;
+    font-size:18px;
+    z-index:9998;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="box">
+        <img class="bear" src="bear.png" alt="bear">
+    </div>
+
+    <div class="text">🎉 YEAY JADIAN,YO NGEN... 💖</div>
+
+</div>
+
+<script>
+
+/* =========================
+   CONFETTI FIXED (PASTI MUNCUL)
+========================= */
+function createConfetti(){
+
+    for(let i=0;i<120;i++){
+
+        let c = document.createElement("div");
+        c.className = "confetti";
+
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = hsl(${Math.random()*360},100%,60%);
+
+        c.style.width = (4 + Math.random()*6) + "px";
+        c.style.height = c.style.width;
+
+        c.style.animationDuration = (2 + Math.random()*3) + "s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },6000);
+    }
+}
+
+/* =========================
+   LOVE FLOAT FROM BOTTOM
+========================= */
+function createHearts(){
+
+    for(let i=0;i<50;i++){
+
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (12 + Math.random()*20) + "px";
+        h.style.animationDuration = (3 + Math.random()*4) + "s";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },7000);
+    }
+}
+
+/* =========================
+   START ANIMATION
+========================= */
+window.onload = () => {
+
+    setTimeout(()=>{
+
+        createConfetti();
+        createHearts();
+
+    }, 800);
+
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 3 - Kalkulator Quiz</title>
+
+<style>
+
+:root{
+    --bg: url("bg3.jpg");
+}
+
+/* BACKGROUND */
+.bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:var(--bg) no-repeat center center/cover;
+    z-index:-1;
+    transition:filter 1s;
+}
+
+.bg.blurred{
+    filter: blur(4px);
+}
+
+/* LEVEL */
+.level{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:55px;
+    font-weight:bold;
+    color:white;
+    text-shadow:0 0 10px black;
+}
+
+/* WRAPPER */
+.wrapper{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    position:relative;
+    z-index:10;
+}
+
+.wrapper.show{
+    display:flex;
+}
+
+/* QUESTION */
+.question{
+    font-size:26px;
+    color:white;
+    text-shadow:0 0 5px black;
+    margin-bottom:15px;
+}
+
+/* DISPLAY (seperti kalkulator) */
+.display{
+    width:220px;
+    padding:12px;
+    font-size:24px;
+    text-align:center;
+    background:white;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+/* KEYPAD */
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,70px);
+    gap:10px;
+}
+
+.key{
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.key:active{
+    transform:scale(0.95);
+}
+
+/* BUTTON */
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:grey;
+    color:white;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:not-allowed;
+}
+
+.btn.active{
+    background:hotpink;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="level" id="level">LEVEL 3</div>
+
+<div class="wrapper" id="wrapper">
+
+    <div class="question" id="question">...</div>
+
+    <div class="display" id="display"></div>
+
+    <!-- KEYPAD -->
+    <div class="keypad">
+
+        <div class="key">1</div>
+        <div class="key">2</div>
+        <div class="key">3</div>
+        <div class="key">4</div>
+        <div class="key">5</div>
+        <div class="key">6</div>
+        <div class="key">7</div>
+        <div class="key">8</div>
+        <div class="key">9</div>
+        <div class="key">0</div>
+        <div class="key">⌫</div>
+
+    </div>
+
+    <div class="btn" id="btn">NEXT ❤️</div>
+
+</div>
+
+<script>
+
+const bg = document.getElementById("bg");
+const level = document.getElementById("level");
+const wrapper = document.getElementById("wrapper");
+const question = document.getElementById("question");
+const display = document.getElementById("display");
+const btn = document.getElementById("btn");
+
+/* SOAL */
+const data = [
+    {q:"7 × 6 =", a:42},
+    {q:"8 × 4 =", a:32},
+    {q:"9 × 3 =", a:27}
+];
+
+let index = 0;
+let input = "";
+
+/* START */
+setTimeout(()=>{
+    level.style.display = "none";
+
+    bg.classList.add("blurred");
+
+    wrapper.classList.add("show");
+
+    load();
+},2000);
+
+/* LOAD SOAL */
+function load(){
+    question.innerText = data[index].q;
+    input = "";
+    update();
+}
+
+/* UPDATE DISPLAY */
+function update(){
+    display.innerText = input || "0";
+}
+
+/* KEYPAD */
+document.querySelectorAll(".key").forEach(k=>{
+
+    k.addEventListener("click",()=>{
+
+        let v = k.innerText;
+
+        if(v === "⌫"){
+            input = input.slice(0,-1);
+        } else {
+            input += v;
+        }
+
+        update();
+        check();
+    });
+
+});
+
+/* CEK */
+function check(){
+
+    if(Number(input) === data[index].a){
+
+        setTimeout(()=>{
+
+            index++;
+
+            if(index < data.length){
+                load();
+            } else {
+                btn.classList.add("active");
+                btn.onclick = ()=>{
+                    window.location.href = "halaman5.html";
+                };
+            }
+
+        },300);
+    }
+}
+
+</script>
+
+</body>
+</html>

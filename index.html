@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Click Game</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: url("https://images.unsplash.com/photo-1520975958225-4d3c8b2d6c6a") no-repeat center center/cover;
+        height: 100vh;
+    }
+
+    /* COUNTER */
+    .counter {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 60px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 10px black;
+        z-index: 1000;
+    }
+
+    /* LOVE STYLE */
+    .love {
+        position: absolute;
+        top: -50px;
+        font-size: 30px;
+        cursor: pointer;
+        animation: fall linear forwards;
+        font-size: 70px;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-50px);
+        }
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="counter" id="counter">0</div>
+
+<script>
+let clickCount = 0;
+const counter = document.getElementById("counter");
+
+/* bikin love terus jatuh */
+function createLove() {
+    const love = document.createElement("div");
+    love.classList.add("love");
+    love.innerHTML = "💖";
+
+    love.style.left = Math.random() * window.innerWidth + "px";
+    love.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    // klik love
+    love.addEventListener("click", function() {
+        clickCount++;
+        counter.innerText = clickCount;
+
+        love.remove();
+
+        // kalau sudah 5 klik → pindah halaman
+        if (clickCount >= 5) {
+            setTimeout(() => {
+                window.location.href = "halaman2.html";
+            }, 300);
+        }
+    });
+
+    document.body.appendChild(love);
+
+    // hapus otomatis kalau sudah jatuh
+    setTimeout(() => {
+        love.remove();
+    }, 6000);
+}
+
+/* spawn love terus */
+setInterval(createLove, 300);
+
+</script>
+
+</body>
+</html>
